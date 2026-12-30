@@ -2,19 +2,20 @@
   <h1>🔒 Krab-Shred</h1>
   <p><b>Zero-dependency Rust CLI secure file shredder for permanent data erasure.</b></p>
 
-  [![Download EXE](https://shields.io)](../../releases/latest/download/krab-shred.exe)
-  [![Download PS1](https://shields.io)](../../releases/latest/download/install.ps1)
+  [![Download EXE](https://shields.io)](https://github.com/monteiro531/krab-shred/releases/download/v1.0.0/krab-shred.exe)
+  [![Download MSI](https://shields.io)](https://github.com/monteiro531/krab-shred/releases/download/v1.0.0/krab-shred.-Setup.msi)
+  [![Download PS1](https://shields.io)](https://github.com/monteiro531/krab-shred/releases/download/v1.0.0/install.ps1)
 
   ![Rust](https://shields.io)
   ![Dependencies](https://shields.io)
-  [![License](https://shields.io)](./LICENSE)
+  [![License](https://shields.io)](https://github.com/monteiro531/krab-shred/blob/main/LICENSE)
 </div>
 
 ---
 
 ### 📥 Quick Install (Windows)
 
-* **Standalone Executable:** Download [`krab-shred.exe`](../../releases/latest/download/krab-shred.exe) and run it directly from any terminal.
+* **Standalone Executable:** Download [`krab-shred.exe`](https://github.com/monteiro531/krab-shred/releases/download/v1.0.0/krab-shred.exe) and run it directly from any terminal.
 * **PowerShell One-Liner:** Run in PowerShell to install and add `krab-shred` to your `PATH`:
   ```powershell
   irm https://github.com | iex
@@ -42,4 +43,4 @@ krab-shred database_dump.sql 7
 ---
 
 ### 📄 License
-Distributed under the MIT License. See [`LICENSE`](./LICENSE).
+Distributed under the MIT License. See [`LICENSE`](https://github.com/monteiro531/krab-shred/blob/main/LICENSE).
