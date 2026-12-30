@@ -1,0 +1,49 @@
+name: Rust CI & Release Build (krab-shred)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  release:
+    types: [ published ]
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build & Test (Windows x64 Rust)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run Cargo Tests
+        run: cargo test --verbose
+
+      - name: Build Optimized Release Binary
+        run: cargo build --release --verbose
+
+      - name: Upload Release Assets & SHA256 Checksums
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          mkdir release-assets
+          Copy-Item "target\release\krab-shred.exe" -Destination "release-assets\krab-shred.exe"
+          if (Test-Path "install.ps1") {
+            Copy-Item "install.ps1" -Destination "release-assets\install.ps1"
+          }
+          cd release-assets
+          Get-FileHash * -Algorithm SHA256 | ForEach-Object {
+            "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)"
+          } | Out-File -FilePath checksums.txt -Encoding utf8
+          gh release upload ${{ github.event.release.tag_name }} krab-shred.exe checksums.txt --clobber
+          if (Test-Path "install.ps1") {
+            gh release upload ${{ github.event.release.tag_name }} install.ps1 --clobber
+          }
